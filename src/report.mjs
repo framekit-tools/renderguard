@@ -16,7 +16,7 @@ function escapeHtml(str) {
  */
 export function generateHtmlReport(batchReport) {
   const statusText = batchReport.passed ? 'ALL CHECKS PASSED' : 'QA ACTION REQUIRED';
-  const statusColor = batchReport.passed ? '#10B981' : '#EF4444';
+  const statusColor = batchReport.passed ? '#C6F135' : '#FF3B30';
 
   const rows = (batchReport.videos || [])
     .map((v) => {
@@ -53,26 +53,26 @@ export function generateHtmlReport(batchReport) {
 <title>RenderGuard QA Report — ${escapeHtml(batchReport.profileName || batchReport.profile)}</title>
 <style>
   :root { color-scheme: dark; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#090D16; color:#E5E7EB; padding:32px; }
-  .wrap { max-width:1120px; margin:0 auto; }
-  .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid #1F2937; padding-bottom:20px; margin-bottom:24px; }
-  h1 { margin:0; font-size:24px; letter-spacing:-0.02em; }
-  .sub { color:#9CA3AF; font-size:14px; margin-top:4px; }
-  .pill { padding:8px 14px; border-radius:999px; font-weight:700; font-size:13px; background:${statusColor}22; color:${statusColor}; border:1px solid ${statusColor}66; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
-  .card { background:#111827; border:1px solid #1F2937; border-radius:12px; padding:16px; }
-  .k-label { font-size:12px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.06em; }
-  .k-val { font-size:24px; font-weight:700; margin-top:6px; }
-  table { width:100%; border-collapse:collapse; background:#111827; border:1px solid #1F2937; border-radius:12px; overflow:hidden; font-size:13px; }
-  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid #1F2937; vertical-align:top; }
-  th { background:#0F172A; color:#9CA3AF; font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:0.05em; }
-  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
-  .pass { background:#10B98122; color:#34D399; border:1px solid #10B98155; }
-  .fail { background:#EF444422; color:#F87171; border:1px solid #EF444455; }
-  .ok-text { color:#34D399; }
-  .issues { margin:0; padding-left:18px; color:#FCA5A5; }
-  .hints { margin-top:8px; font-size:12px; color:#93C5FD; }
-  code { background:#0B1220; padding:2px 6px; border-radius:4px; }
+  body { margin:0; font-family:'Inter',system-ui,-apple-system,sans-serif; background:#0D0D0C; color:#F2EFE9; padding:28px; }
+  .wrap { max-width:1160px; margin:0 auto; }
+  .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid #272622; padding-bottom:18px; margin-bottom:22px; }
+  h1 { margin:0; font-size:22px; letter-spacing:0.02em; }
+  .sub { color:#9B968B; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; margin-top:5px; }
+  .pill { padding:6px 12px; border-radius:4px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:600; font-size:12px; letter-spacing:0.06em; background:${statusColor}18; color:${statusColor}; border:1px solid ${statusColor}55; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:22px; }
+  .card { background:#151513; border:1px solid #272622; border-radius:4px; padding:14px 16px; }
+  .k-label { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; color:#9B968B; text-transform:uppercase; letter-spacing:0.08em; }
+  .k-val { font-family:'IBM Plex Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-size:24px; font-weight:600; margin-top:6px; }
+  table { width:100%; border-collapse:collapse; background:#151513; border:1px solid #272622; border-radius:4px; overflow:hidden; font-size:13px; }
+  th, td { text-align:left; padding:11px 14px; border-bottom:1px solid #272622; vertical-align:top; font-variant-numeric:tabular-nums; }
+  th { background:#0D0D0C; color:#9B968B; font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:0.06em; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:3px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; font-weight:600; }
+  .pass { background:#C6F13518; color:#C6F135; border:1px solid #C6F13555; }
+  .fail { background:#FF3B3018; color:#FF6961; border:1px solid #FF3B3055; }
+  .ok-text { color:#C6F135; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:12px; }
+  .issues { margin:0; padding-left:18px; color:#FFB3AE; }
+  .hints { margin-top:8px; font-size:12px; color:#FF9A76; }
+  code { background:#0D0D0C; border:1px solid #272622; padding:2px 6px; border-radius:3px; font-family:'IBM Plex Mono',ui-monospace,monospace; }
 </style>
 </head>
 <body>
@@ -87,8 +87,8 @@ export function generateHtmlReport(batchReport) {
 
     <div class="kpis">
       <div class="card"><div class="k-label">Total Videos</div><div class="k-val">${batchReport.total}</div></div>
-      <div class="card"><div class="k-label">Passed</div><div class="k-val" style="color:#34D399">${batchReport.passCount}</div></div>
-      <div class="card"><div class="k-label">Failed</div><div class="k-val" style="color:${batchReport.failCount ? '#F87171' : '#9CA3AF'}">${batchReport.failCount}</div></div>
+      <div class="card"><div class="k-label">Passed</div><div class="k-val" style="color:#C6F135">${batchReport.passCount}</div></div>
+      <div class="card"><div class="k-label">Failed</div><div class="k-val" style="color:${batchReport.failCount ? '#FF3B30' : '#9B968B'}">${batchReport.failCount}</div></div>
     </div>
 
     <table>
