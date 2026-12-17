@@ -32,3 +32,5 @@ node src/cli.mjs fix ./broken.mp4 --profile shorts --out ./fixed.mp4
 Includes ready-to-drop GitHub Actions workflow, Windows auto-watch folder daemon, and batch repair presets (`pro-pack/`).
 
 - **Get RenderGuard Pro ($19):** [Get on itch.io](https://framekit.itch.io/renderguard-pro)
+- **Free Companion Tool:** [SafeZoneCheck 9:16 Browser Tester](https://framekit-tools.github.io/safezone-check/) · [SafeZoneCheck Pro ($12)](https://framekit.itch.io/safezone-check-pro)
+- **All FrameKit Tools:** https://framekit.itch.io/
