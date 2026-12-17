@@ -31,4 +31,4 @@ node src/cli.mjs fix ./broken.mp4 --profile shorts --out ./fixed.mp4
 ## RenderGuard Pro Pack ($19)
 Includes ready-to-drop GitHub Actions workflow, Windows auto-watch folder daemon, and batch repair presets (`pro-pack/`).
 
-- **Get RenderGuard Pro ($19):** Available on Lemon Squeezy (link updated on store launch)
+- **Get RenderGuard Pro ($19):** [Get on itch.io](https://framekit.itch.io/renderguard-pro)
