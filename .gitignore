@@ -1,0 +1,5 @@
+dist/
+*.mp4
+qa-report.*
+qa-sheets/
+.DS_Store

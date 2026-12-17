@@ -1,0 +1,28 @@
+name: RenderGuard Video QA
+
+on:
+  push:
+    paths:
+      - 'renders/**/*.mp4'
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run RenderGuard QA
+        run: node ./src/cli.mjs check ./renders --profile shorts --out ./qa-report.html --json ./qa-report.json
+      - name: Upload QA Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renderguard-qa-report
+          path: |
+            qa-report.html
+            qa-report.json

@@ -1,0 +1,17 @@
+{
+  "name": "renderguard",
+  "version": "1.0.0",
+  "description": "Local-first video pipeline QA CLI: catch black frames, dead audio, clipping, and bad codecs before upload.",
+  "type": "module",
+  "bin": {
+    "renderguard": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node src/cli.mjs check",
+    "fix": "node src/cli.mjs fix"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
